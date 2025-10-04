@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  deepseek-api-wrapper:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DEEPSEEK_API_URL=https://api.deepseek.com/chat/completions
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-sk-36b715ed286e45a1bf0df13f01bb33c0}
+      - DEBUG=false
+      - PORT=5000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
